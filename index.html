@@ -16,7 +16,8 @@
 <main id="main"><p>Opening Claude…</p></main>
 <script>
   // Only session ids are accepted, so this page can't be used to open arbitrary URLs.
-  var id = location.hash.slice(1);
+  // Claude's file panel drops the #fragment when it opens a link, so ?s= works too.
+  var id = location.hash.slice(1) || new URLSearchParams(location.search).get("s") || "";
   var main = document.getElementById("main");
   if (/^local_[0-9a-f-]{36}$/.test(id)) {
     var target = "claude://claude.ai/epitaxy/" + id;
