@@ -21,6 +21,13 @@
   if (/^local_[0-9a-f-]{36}$/.test(id)) {
     var target = "claude://claude.ai/epitaxy/" + id;
     main.innerHTML = '<p>Opening Claude…</p><a class="btn" href="' + target + '">Open in Claude</a>';
+    // Close once the app takes focus, not on a timer, so Chrome's "Open Claude?" prompt isn't cut off.
+    // Browsers only allow this for tabs that another page opened, like a link from Notion.
+    function done() {
+      window.close();
+      main.innerHTML = "<p>Opened in Claude. You can close this tab.</p>";
+    }
+    window.addEventListener("blur", done, { once: true });
     location.href = target;
   } else {
     main.innerHTML = "<p>No Claude session in this link.</p>";
