@@ -16,8 +16,9 @@
 <main id="main"><p>Opening Claude…</p></main>
 <script>
   // Only session ids are accepted, so this page can't be used to open arbitrary URLs.
-  // Claude's file panel drops the #fragment when it opens a link, so ?s= works too.
-  var id = location.hash.slice(1) || new URLSearchParams(location.search).get("s") || "";
+  // Claude's file panel drops the #fragment and ?query when it opens a link, so the id can
+  // also be the last path part; GitHub Pages serves those paths with 404.html, a copy of this file.
+  var id = location.hash.slice(1) || new URLSearchParams(location.search).get("s") || location.pathname.split("/").pop();
   var main = document.getElementById("main");
   if (/^local_[0-9a-f-]{36}$/.test(id)) {
     var target = "claude://claude.ai/epitaxy/" + id;

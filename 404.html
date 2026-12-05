@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Open in Claude</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 15px/1.5 -apple-system, system-ui, sans-serif; display: grid; place-items: center; min-height: 100vh; margin: 0; padding: 0 16px; }
+  a.btn { display: inline-block; padding: 10px 18px; border-radius: 8px; background: #d97757; color: #fff; text-decoration: none; }
+  p { color: GrayText; }
+</style>
+</head>
+<body>
+<main id="main"><p>Opening Claude…</p></main>
+<script>
+  // Only session ids are accepted, so this page can't be used to open arbitrary URLs.
+  // Claude's file panel drops the #fragment and ?query when it opens a link, so the id can
+  // also be the last path part; GitHub Pages serves those paths with 404.html, a copy of this file.
+  var id = location.hash.slice(1) || new URLSearchParams(location.search).get("s") || location.pathname.split("/").pop();
+  var main = document.getElementById("main");
+  if (/^local_[0-9a-f-]{36}$/.test(id)) {
+    var target = "claude://claude.ai/epitaxy/" + id;
+    main.innerHTML = '<p>Opening Claude…</p><a class="btn" href="' + target + '">Open in Claude</a>';
+    // Close once the app takes focus, not on a timer, so Chrome's "Open Claude?" prompt isn't cut off.
+    // Browsers only allow this for tabs that another page opened, like a link from Notion.
+    function done() {
+      window.close();
+      main.innerHTML = "<p>Opened in Claude. You can close this tab.</p>";
+    }
+    window.addEventListener("blur", done, { once: true });
+    location.href = target;
+  } else {
+    main.innerHTML = "<p>No Claude session in this link.</p>";
+  }
+</script>
+</body>
+</html>
